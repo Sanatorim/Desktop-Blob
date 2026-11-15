@@ -19,9 +19,7 @@ class Stat: #each stat should be a class of its name, what affects it, and its w
         else:
             self.value -= self.tick_down
             
-stats = {
-    "Hunger": Stat("Hunger", )
-}
+
         
 HAPPINESS: float #happiness should be every individual stat times a weightz 
 
