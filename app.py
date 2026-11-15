@@ -1,26 +1,43 @@
 import pygame
 import sys
+
 import animations
 import blob_obj as b
 import behaviours
+import objects
 
 pygame.init()
 HEIGHT = 200
 WIDTH = 300
+FLOOR = HEIGHT // 1.4
+GRAVITY = 0.5
 screen = pygame.display.set_mode((WIDTH, HEIGHT))
 pygame.display.set_caption("Blob")
 
-blob = b.Blob(WIDTH/2, HEIGHT/2)
+blob = b.Blob((WIDTH // 2) - 16, FLOOR - 32) #to account for size of sprite
 all_sprites = pygame.sprite.Group(blob)
 clock = pygame.time.Clock()
 
 running = True
 
-while running:
-    screen.fill((0,0,0))
+def events():
+    global running
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
+        if event.type == pygame.MOUSEBUTTONDOWN:
+            if event.button == 1:  
+                if event.pos[1] <= FLOOR:
+                    all_sprites.add(objects.create_food(*event.pos))
+            
+
+while running:
+    screen.fill((0,0,0))
+    events()
+    
+    for food in all_sprites:
+        if isinstance(food, objects.Obj) and food.name == "food":
+            food.rect.bottom = min(food.rect.bottom + GRAVITY, FLOOR-3)
             
     behaviours.main(blob)
     
