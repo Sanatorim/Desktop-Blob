@@ -1,7 +1,7 @@
 import pygame
 import animations
 IDLE = 0
-
+MOVING = 1
 class Blob(pygame.sprite.Sprite):
     def __init__(self, x, y):
         super().__init__()
@@ -12,6 +12,8 @@ class Blob(pygame.sprite.Sprite):
         self.animations = {}
         self.current_frame = 0
         self.animation_speed = 0.01
+        self.move_timer = 0
+        self.move_speed = 1
         # Load spritesheets
         animations.load_animations(self)
         # Starting image
