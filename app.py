@@ -39,7 +39,7 @@ while running:
         if isinstance(food, objects.Obj) and food.name == "food":
             food.rect.bottom = min(food.rect.bottom + GRAVITY, FLOOR-3)
             
-    behaviours.main(blob)
+    behaviours.main(blob, all_sprites)
     
     all_sprites.update()
     all_sprites.draw(screen)
