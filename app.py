@@ -1,5 +1,6 @@
 import pygame
 import sys
+import numpy as np
 
 import animations
 import blob_obj as b
@@ -33,6 +34,7 @@ def events():
 
 while running:
     screen.fill((0,0,0))
+    blob.rect.x = np.clip(blob.rect.x, 0, WIDTH)
     events()
     
     for food in all_sprites:

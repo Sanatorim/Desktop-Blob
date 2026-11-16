@@ -1,5 +1,6 @@
 import pygame
 import blob_obj as b
+
 def update(blob):
     frames = blob.animations[blob.state]
     
