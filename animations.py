@@ -1,14 +1,5 @@
 import pygame
 import blob_obj as b
-def load_frames(sheet, x, y, frame_width, frame_height, num_frames): 
-    frames = []
-    for i in range(num_frames):
-        frame = sheet.subsurface(
-            pygame.Rect(x + i * frame_width, y, frame_width, frame_height)
-        )
-        frames.append(frame)
-    return frames
-
 def update(blob):
     frames = blob.animations[blob.state]
     
