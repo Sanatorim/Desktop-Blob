@@ -11,13 +11,14 @@ pygame.init()
 HEIGHT = 200
 WIDTH = 300
 FLOOR = HEIGHT // 1.4
-GRAVITY = 0.5
+GRAVITY = 1
 screen = pygame.display.set_mode((WIDTH, HEIGHT))
 pygame.display.set_caption("Blob")
 
 blob = b.Blob((WIDTH // 2) - 16, FLOOR - 32) #to account for size of sprite
 all_sprites = pygame.sprite.Group(blob)
 clock = pygame.time.Clock()
+gravity_remainder = 0.0
 
 running = True
 
@@ -33,13 +34,16 @@ def events():
             
 
 while running:
-    screen.fill((0,0,0))
+    screen.fill((0,0,0)) 
     blob.rect.x = np.clip(blob.rect.x, 0, WIDTH)
     events()
     
+    gravity_remainder += GRAVITY
+    gravity_step = int(gravity_remainder)
+    gravity_remainder -= gravity_step
     for food in all_sprites:
-        if isinstance(food, objects.Obj) and food.name == "food":
-            food.rect.bottom = min(food.rect.bottom + GRAVITY, FLOOR-3)
+        if isinstance(food, objects.Obj):
+            food.rect.bottom = min(food.rect.bottom + gravity_step, FLOOR-3)
             
     behaviours.main(blob, all_sprites)
     

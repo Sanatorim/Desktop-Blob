@@ -15,7 +15,10 @@ class Stat: #each stat should be a class of its name, what affects it, and its w
         self.tick_up = abs(up) #these values should only ever be positive. we change sign in tick()
         self.tick_down = abs(down) #these values should only ever be positive. we change sign in tick()
         
-    def tick(self, blob: b.Blob, sprites: pygame.sprite.Group()):
+    def tick(self):
+        global global_blob, global_sprites
+        blob = global_blob
+        sprites = global_sprites
         hits = pygame.sprite.spritecollide(blob, sprites, False)
         collided = False
         for hit in hits:
@@ -33,7 +36,7 @@ class Stat: #each stat should be a class of its name, what affects it, and its w
         
 TICK = 1/60
 global_blob: b.Blob
-global_sprites: pygame.sprite.Group() 
+global_sprites = 0
 stats = {
     "hunger": Stat("hunger", "food", 0.5, ((TICK/60)/20), 0.5)
 }
@@ -61,7 +64,7 @@ def incentives() -> list: #returns an ordered list of incentives. each incentive
             if sprite == global_blob:
                 continue
             if sprite.name == stats[stat].obj_name:
-                incentives_list.append(distance_to(global_sprites, global_blob, stats[stat].obj_name)*stats[stat].value*stats[stat].weight)
+                incentives_list.append(distance_to(global_sprites, global_blob, stats[stat].obj_name)*(1/(stats[stat].value)*0.1)*stats[stat].weight)
     return incentives_list
                 
 
@@ -73,11 +76,12 @@ def happiness() -> float:
     return np.clip(total / total_weight, 0.0, 1.0)
 
 def move_chance() -> float:
-    return happiness()
+    #return happiness()
+    return 0.0
 
 
 
-def main(blob: b.Blob, sprites: pygame.sprite.Group()):
+def main(blob: b.Blob, sprites):
     global global_blob, global_sprites
     global_blob = blob
     global_sprites = sprites
@@ -85,7 +89,7 @@ def main(blob: b.Blob, sprites: pygame.sprite.Group()):
     print(incentives()) 
     new_sprites = global_sprites
     for stat in stats:
-        stats[stat].tick(blob, new_sprites)
+        stats[stat].tick()
     if rand.random() <= move_chance() and blob.state == b.IDLE:
         blob.state = b.MOVING
         
