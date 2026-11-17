@@ -37,34 +37,35 @@ class Stat: #each stat should be a class of its name, what affects it, and its w
 TICK = 1/60
 global_blob: b.Blob
 global_sprites = 0
+cache = []
 stats = {
     "hunger": Stat("hunger", "food", 0.5, ((TICK/60)/20), 0.5)
 }
 
-def distance_to(sprites, blob, target=None): #not working cuz itll only return for name not instance of object
-    closest = None
+def distance_to(target: str = None):
     if target is None:
         return None
-    for sprite in sprites:
-        if sprite == blob:
+    closest = None
+    for sprite in global_sprites:
+        if sprite is global_blob or sprite.name != target:
             continue
-        if sprite.name == target:
-            dx = sprite.rect.centerx - blob.rect.centerx
-            dy = sprite.rect.centery - blob.rect.centery
-            dist = (dx * dx + dy * dy) ** 0.5
-            if closest is None or dist < closest:
-                closest = dist
+        dx = sprite.rect.centerx - global_blob.rect.centerx
+        dy = sprite.rect.centery - global_blob.rect.centery
+        dist = (dx * dx + dy * dy) ** 0.5
+        if closest is None or dist < closest:
+            closest = dist
     return closest
 
 def incentives() -> list: #returns an ordered list of incentives. each incentive is a value of a stats target objects distance times its value times its weight
     global stats, global_blob, global_sprites
     incentives_list = []
-    for stat in stats:
+    for stat in stats.values():
         for sprite in global_sprites:
             if sprite == global_blob:
                 continue
-            if sprite.name == stats[stat].obj_name:
-                incentives_list.append(distance_to(global_sprites, global_blob, stats[stat].obj_name)*(1/(stats[stat].value)*0.1)*stats[stat].weight)
+            if sprite.name == stat.obj_name:
+                print(repr(distance_to(stat.obj_name)))
+                incentives_list.append(distance_to(stat.obj_name)*(1/(stat.value)*0.1)*stat.weight)
     return incentives_list
                 
 
@@ -79,8 +80,6 @@ def move_chance() -> float:
     #return happiness()
     return 0.0
 
-
-
 def main(blob: b.Blob, sprites):
     global global_blob, global_sprites
     global_blob = blob
@@ -88,8 +87,8 @@ def main(blob: b.Blob, sprites):
     global_blob.animation_speed = np.clip((happiness()**(1-happiness()))/50, 0.001, 0.1)
     print(incentives()) 
     new_sprites = global_sprites
-    for stat in stats:
-        stats[stat].tick()
+    for stat in stats.values():
+        stat.tick()
     if rand.random() <= move_chance() and blob.state == b.IDLE:
         blob.state = b.MOVING
         
