@@ -42,30 +42,33 @@ stats = {
     "hunger": Stat("hunger", "food", 0.5, ((TICK/60)/20), 0.5)
 }
 
-def distance_to(target: str = None):
-    if target is None:
-        return None
-    closest = None
-    for sprite in global_sprites:
-        if sprite is global_blob or sprite.name != target:
+def distance_to(target: str = None, closest = False): #returns a list of sprites matching target and their rect distance
+    global global_sprites, global_blob, cache
+    sprites = global_sprites
+    blob = global_blob
+    result = []
+    for sprite in sprites:
+        if sprite is blob:
             continue
-        dx = sprite.rect.centerx - global_blob.rect.centerx
-        dy = sprite.rect.centery - global_blob.rect.centery
-        dist = (dx * dx + dy * dy) ** 0.5
-        if closest is None or dist < closest:
-            closest = dist
-    return closest
+        if target is not None and sprite.name == target:
+            dx = sprite.rect.centerx - blob.rect.centerx
+            result.append(dx)
+    if closest:
+        return min(result)
+    else:
+        return result
+    
 
 def incentives() -> list: #returns an ordered list of incentives. each incentive is a value of a stats target objects distance times its value times its weight
     global stats, global_blob, global_sprites
     incentives_list = []
     for stat in stats.values():
-        for sprite in global_sprites:
-            if sprite == global_blob:
-                continue
-            if sprite.name == stat.obj_name:
-                print(repr(distance_to(stat.obj_name)))
-                incentives_list.append(distance_to(stat.obj_name)*(1/(stat.value)*0.1)*stat.weight)
+        distances = distance_to(stat.obj_name)
+        for i in distances:
+            value = 1/(stat.value)*0.1
+            weight = stat.weight
+            incentives_list.append(round(abs(i*value*weight), 3))
+            incentives_list = sorted(incentives_list)
     return incentives_list
                 
 
@@ -85,7 +88,7 @@ def main(blob: b.Blob, sprites):
     global_blob = blob
     global_sprites = sprites
     global_blob.animation_speed = np.clip((happiness()**(1-happiness()))/50, 0.001, 0.1)
-    print(incentives()) 
+    print(f"{incentives()} in main") 
     new_sprites = global_sprites
     for stat in stats.values():
         stat.tick()
