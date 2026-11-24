@@ -79,20 +79,18 @@ def happiness() -> float:
     total = sum(s.value * s.weight for s in stats.values())
     return np.clip(total / total_weight, 0.0, 1.0)
 
-def move_chance() -> float:
-    #return happiness()
-    return 0.0
+move_chance = happiness() * max(incentives())
+
+def move():
+    pass
 
 def main(blob: b.Blob, sprites):
     global global_blob, global_sprites
     global_blob = blob
     global_sprites = sprites
     global_blob.animation_speed = np.clip((happiness()**(1-happiness()))/50, 0.001, 0.1)
-    print(f"{incentives()} in main") 
     new_sprites = global_sprites
     for stat in stats.values():
         stat.tick()
-    if rand.random() <= move_chance() and blob.state == b.IDLE:
-        blob.state = b.MOVING
-        
-        
+    if rand.random() <= move_chance and blob.state == b.IDLE:
+       b.state = b.MOVING
