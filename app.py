@@ -3,7 +3,7 @@ import sys
 import numpy as np
 
 import animations
-import blob_obj as b
+import player as b
 import behaviours
 import objects
 

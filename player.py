@@ -25,5 +25,3 @@ class Blob(pygame.sprite.Sprite):
         
     def update(self):
         animations.update(self)
-
-    

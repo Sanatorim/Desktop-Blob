@@ -2,7 +2,7 @@ import pygame
 import random as rand
 import numpy as np
 
-import blob_obj as b
+import player as b
 import animations
 import objects
 
@@ -46,30 +46,29 @@ def distance_to(target: str = None, closest = False): #returns a list of sprites
     global global_sprites, global_blob, cache
     sprites = global_sprites
     blob = global_blob
-    result = []
+    result = {}
     for sprite in sprites:
         if sprite is blob:
             continue
         if target is not None and sprite.name == target:
             dx = sprite.rect.centerx - blob.rect.centerx
-            result.append(dx)
+            result[sprite] = (dx)
     if closest:
         return min(result)
     else:
         return result
     
-
-def incentives() -> list: #returns an ordered list of incentives. each incentive is a value of a stats target objects distance times its value times its weight
+#returns a dict of incentives correlating to each object. each incentive is a value of a stats target objects distance times its value times its weight
+def incentives() -> dict:
     global stats, global_blob, global_sprites
-    incentives_list = []
+    incentives_dict = {}
     for stat in stats.values():
         distances = distance_to(stat.obj_name)
-        for i in distances:
-            value = 1/(stat.value)*0.1
+        for key, value in distances.items():
+            urgency = 1/(stat.value)*0.1
             weight = stat.weight
-            incentives_list.append(round(abs(i*value*weight), 3))
-            incentives_list = sorted(incentives_list)
-    return incentives_list
+            incentives_dict[key] = (round(abs(value*urgency*weight), 3))
+    return incentives_dict
                 
 
 def happiness() -> float:
@@ -79,10 +78,12 @@ def happiness() -> float:
     total = sum(s.value * s.weight for s in stats.values())
     return np.clip(total / total_weight, 0.0, 1.0)
 
-move_chance = happiness() * max(incentives())
+def move_chance():
+    values = incentives().values()
+    if len(values) == 0:
+        return 0.0
+    return happiness() * max(values)
 
-def move():
-    pass
 
 def main(blob: b.Blob, sprites):
     global global_blob, global_sprites
@@ -92,5 +93,10 @@ def main(blob: b.Blob, sprites):
     new_sprites = global_sprites
     for stat in stats.values():
         stat.tick()
-    if rand.random() <= move_chance and blob.state == b.IDLE:
-       b.state = b.MOVING
+    if rand.random() <= move_chance() and blob.state == b.IDLE:
+        position = max(incentives(), key = incentives().get)
+        position = position.rect.centerx
+        #global_blob.move(position)
+    else:
+        #global_blob.idle()
+        pass
