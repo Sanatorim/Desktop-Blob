@@ -1,5 +1,5 @@
 import pygame
-import blob_obj as b
+import player as b
 
 def update(blob):
     frames = blob.animations[blob.state]
