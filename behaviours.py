@@ -97,7 +97,6 @@ def main(blob: b.Blob, sprites):
     global_blob.move_speed = np.clip((happiness()*stats.get("hunger").value), 0.1, 1)
     new_sprites = global_sprites
     
-    print(global_blob.move_speed)
     for stat in stats.values(): #tick up all the stats each gametick
         stat.tick()
     

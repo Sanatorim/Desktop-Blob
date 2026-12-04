@@ -6,12 +6,16 @@ import animations
 import player as b
 import behaviours
 import objects
+import debug
 
 pygame.init()
 HEIGHT = 200
 WIDTH = 300
 FLOOR = HEIGHT // 1.4
 GRAVITY = 1
+font = pygame.font.Font("Pixelbasel.ttf", 24)
+debug_mode = True #hard coded for now, will add a toggle later
+
 screen = pygame.display.set_mode((WIDTH, HEIGHT))
 pygame.display.set_caption("Blob")
 
@@ -20,11 +24,10 @@ all_sprites = pygame.sprite.Group(blob)
 clock = pygame.time.Clock()
 gravity_remainder = 0.0
 
-running = True
 
-def events():
+def events(event_list):
     global running
-    for event in pygame.event.get():
+    for event in event_list:
         if event.type == pygame.QUIT:
             running = False
         if event.type == pygame.MOUSEBUTTONDOWN:
@@ -32,12 +35,18 @@ def events():
                 if event.pos[1] <= FLOOR:
                     all_sprites.add(objects.create_food(*event.pos))
             
-
+running = True
 while running:
     screen.fill((0,0,0)) 
     blob.rect.x = np.clip(blob.rect.x, 0, WIDTH)
-    events()
+    event_list = pygame.event.get()
+    if event_list is None:
+        event_list = []
+    events(event_list)
     
+    if debug_mode:
+        debug.main(font, screen, event_list)
+        
     gravity_remainder += GRAVITY
     gravity_step = int(gravity_remainder)
     gravity_remainder -= gravity_step
