@@ -39,9 +39,3 @@ class Blob(pygame.sprite.Sprite):
             self.facing_right = False
         else:
             self.idle()
-
-
-
-
-
-    
