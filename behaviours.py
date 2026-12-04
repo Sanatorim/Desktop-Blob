@@ -81,20 +81,23 @@ def happiness() -> float:
     return np.clip(total / total_weight, 0.0, 1.0)
 
 def move_chance():
-    values = incentives().values()
+    if incentives() is not None:
+        values = incentives().values()
     if len(values) == 0:
         return 0.0
     return happiness() * max(values)
 
-cached_rect = None
+cached_rect = None #cache the rect so it doesnt change every gametick and the blob knows where to go before it changes
 
 def main(blob: b.Blob, sprites):
     global global_blob, global_sprites, cached_rect
     global_blob = blob
     global_sprites = sprites
     global_blob.animation_speed = np.clip((happiness()**(1-happiness()))/50, 0.001, 0.1)
+    global_blob.move_speed = np.clip((happiness()*stats.get("hunger").value), 0.1, 1)
     new_sprites = global_sprites
     
+    print(global_blob.move_speed)
     for stat in stats.values(): #tick up all the stats each gametick
         stat.tick()
     
@@ -104,9 +107,7 @@ def main(blob: b.Blob, sprites):
             target = max(available_incentives, key=available_incentives.get)
             cached_rect = target.rect.centerx
             if cached_rect is not None:
-                print(cached_rect)
                 global_blob.move(cached_rect)
     elif global_blob.state == b.MOVING:
         if cached_rect is not None:
-            print(cached_rect)
             global_blob.move(cached_rect)
