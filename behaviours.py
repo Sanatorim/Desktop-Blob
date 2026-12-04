@@ -1,3 +1,5 @@
+from turtle import position
+
 import pygame
 import random as rand
 import numpy as np
@@ -84,19 +86,27 @@ def move_chance():
         return 0.0
     return happiness() * max(values)
 
+cached_rect = None
 
 def main(blob: b.Blob, sprites):
-    global global_blob, global_sprites
+    global global_blob, global_sprites, cached_rect
     global_blob = blob
     global_sprites = sprites
     global_blob.animation_speed = np.clip((happiness()**(1-happiness()))/50, 0.001, 0.1)
     new_sprites = global_sprites
-    for stat in stats.values():
+    
+    for stat in stats.values(): #tick up all the stats each gametick
         stat.tick()
-    if rand.random() <= move_chance() and blob.state == b.IDLE:
-        position = max(incentives(), key = incentives().get)
-        position = position.rect.centerx
-        #global_blob.move(position)
-    else:
-        #global_blob.idle()
-        pass
+    
+    if global_blob.state == b.IDLE:
+        available_incentives = incentives()
+        if available_incentives and rand.random() <= move_chance():
+            target = max(available_incentives, key=available_incentives.get)
+            cached_rect = target.rect.centerx
+            if cached_rect is not None:
+                print(cached_rect)
+                global_blob.move(cached_rect)
+    elif global_blob.state == b.MOVING:
+        if cached_rect is not None:
+            print(cached_rect)
+            global_blob.move(cached_rect)

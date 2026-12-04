@@ -14,14 +14,34 @@ class Blob(pygame.sprite.Sprite):
         self.animation_speed = 0.01
         self.move_timer = 0
         self.move_speed = 1
-        # Load spritesheets
+        #spritesheets
         animations.load_animations(self)
-        # Starting image
+        #images
         self.image = self.animations[self.state][0]
         self.rect = self.image.get_rect()
-        # Position
+        #position
         self.rect.x = x
         self.rect.y = y
         
     def update(self):
         animations.update(self)
+
+    def idle(self):
+        self.state = IDLE
+
+    def move(self, target_x, TOLERANCE = 10):
+        self.state = MOVING
+        if self.rect.centerx < target_x - TOLERANCE:
+            self.rect.x += self.move_speed
+            self.facing_right = True
+        elif self.rect.centerx > target_x + TOLERANCE:
+            self.rect.x -= self.move_speed
+            self.facing_right = False
+        else:
+            self.idle()
+
+
+
+
+
+    
