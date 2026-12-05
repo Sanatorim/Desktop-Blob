@@ -36,9 +36,10 @@ class Stat: #each stat should be a class of its name, what affects it, and its w
             self.value = max(0.0, self.value - self.tick_down)
         collided = False
         
-TICK = 1/60
 global_blob: b.Blob
 global_sprites = 0
+global_tickspeed = 60
+TICK = 1/global_tickspeed
 cache = []
 stats = {
     "hunger": Stat("hunger", "food", 0.5, ((TICK/60)/20), 0.5)
@@ -89,10 +90,11 @@ def move_chance():
 
 cached_rect = None #cache the rect so it doesnt change every gametick and the blob knows where to go before it changes
 
-def main(blob: b.Blob, sprites):
-    global global_blob, global_sprites, cached_rect
+def main(blob: b.Blob, sprites, tickspeed):
+    global global_blob, global_sprites, cached_rect, global_tickspeed
     global_blob = blob
     global_sprites = sprites
+    global_tickspeed = tickspeed
     global_blob.animation_speed = np.clip((happiness()**(1-happiness()))/50, 0.001, 0.1)
     global_blob.move_speed = np.clip((happiness()*stats.get("hunger").value), 0.1, 1)
     new_sprites = global_sprites

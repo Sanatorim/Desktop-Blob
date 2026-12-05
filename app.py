@@ -13,6 +13,7 @@ HEIGHT = 200
 WIDTH = 300
 FLOOR = HEIGHT // 1.4
 GRAVITY = 1
+TICKSPEED = 60
 font = pygame.font.Font("Pixelbasel.ttf", 24)
 debug_mode = True #hard coded for now, will add a toggle later
 
@@ -54,12 +55,15 @@ while running:
         if isinstance(food, objects.Obj):
             food.rect.bottom = min(food.rect.bottom + gravity_step, FLOOR-3)
             
-    behaviours.main(blob, all_sprites)
+    behaviours.main(blob, all_sprites, TICKSPEED)
     
     all_sprites.update()
     all_sprites.draw(screen)
     pygame.display.flip()
-    clock.tick(60)
+    if not debug_mode:
+        clock.tick(TICKSPEED)
+    else:
+        clock.tick(debug.tickspeed)
     
 pygame.quit()
 sys.exit()

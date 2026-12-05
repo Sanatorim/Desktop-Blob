@@ -1,7 +1,61 @@
 import pygame
+import behaviours
 cmd = ""
-def main(font, screen, event_list):
-    global cmd
+output_text = None
+tickspeed = 60 #dont set to 0. division errors
+def execute(cmd):
+    global output_text, tickspeed
+    cmd = cmd.strip()
+    cmd = cmd.split(" ")
+    print(cmd)
+    continuous = False #returns every tick if true, otherwise returns once
+    #every command
+    
+    #i know its a huge if tree. it does what its supposed to. sue me.
+    try:
+        if cmd[0] == "help": #:)
+            return "help urself :)"
+        elif cmd[0] == "exit" or cmd[0] == "quit":
+            pygame.quit()
+            sys.exit()
+        elif cmd[0] == "cont" or cmd[0] == "continuous": #checks if it should print the output every tick or just once
+            if cmd[1].lower() == "true":
+                continuous = True
+            elif cmd[1].lower() == "false":
+                continuous = False
+            else:
+                raise ValueError("Invalid, use true or false")
+            return f"continuous set to {continuous}"
+        elif cmd[0] == "show": #shows the value of something
+            if cmd[1] == "stats":
+                for stat in behaviours.stats.values():
+                    if stat.name == cmd[2]:
+                        return stat.value
+            if cmd[1] == "incentives":
+                incentives = behaviours.incentives()
+                if len(incentives) == 0:
+                    return "no incentives found"
+                else:
+                    return max(incentives.values())
+        elif cmd[0] == "set": #sets the value of something
+            if cmd[1] == "stats": #set a stat
+                for stat in behaviours.stats.values():
+                    if stat.name == cmd[2]:
+                        stat.value = float(cmd[3])
+                        return f"{stat.name} set to {stat.value}"
+            elif cmd[1] == "gametick":
+                tickspeed = int(cmd[2])
+                return f"gametick set to {tickspeed}"
+        else:
+            return "not found"
+    except Exception as e:
+        return f"Error: {e}"
+    
+    
+def main(global_font, screen, event_list):
+    global cmd, output_text
+    font = global_font
+    result = None
     if event_list is None:
         event_list = []
     for event in event_list:
@@ -9,12 +63,15 @@ def main(font, screen, event_list):
             if event.key == pygame.K_BACKSPACE:
                 cmd = cmd[:-1]
             elif event.key == pygame.K_RETURN:
+                result = execute(cmd)
                 cmd = ""
-                pass
             else:
                 cmd += event.unicode
                 
-    prompt = font.render(f">{cmd}", True, (255, 255, 255))
-    screen.blit(prompt, (10, screen.get_height() - 28))
-    text = font.render(f"debugging", True, (255, 255, 255))
-    screen.blit(text, text.get_rect())
+    input_text = font.render(f">{cmd}", True, (255, 255, 255))
+    screen.blit(input_text, (10, screen.get_height() - 28))
+    if output_text is None:
+        output_text = font.render("Debugging..", True, (255, 255, 255))
+    if result is not None:
+        output_text = font.render(f"{result}", True, (255, 255, 255))
+    screen.blit(output_text, output_text.get_rect())
