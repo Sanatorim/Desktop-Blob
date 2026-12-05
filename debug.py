@@ -2,15 +2,16 @@ import pygame
 import behaviours
 cmd = ""
 output_text = None
+continuous = False #returns every tick if true, otherwise returns once
 tickspeed = 60 #dont set to 0. division errors
+cached_cmd = "" #if its continuous we just cache the last command and repeat it every tick
 def execute(cmd):
-    global output_text, tickspeed
+    global output_text, tickspeed, continuous
     cmd = cmd.strip()
     cmd = cmd.split(" ")
     print(cmd)
-    continuous = False #returns every tick if true, otherwise returns once
-    #every command
     
+    #every command
     #i know its a huge if tree. it does what its supposed to. sue me.
     try:
         if cmd[0] == "help": #:)
@@ -53,7 +54,7 @@ def execute(cmd):
     
     
 def main(global_font, screen, event_list):
-    global cmd, output_text
+    global cmd, output_text, cached_cmd, continuous
     font = global_font
     result = None
     if event_list is None:
@@ -64,10 +65,14 @@ def main(global_font, screen, event_list):
                 cmd = cmd[:-1]
             elif event.key == pygame.K_RETURN:
                 result = execute(cmd)
+                if not cmd.startswith("cont"):  #cant repeat cont continuously
+                    cached_cmd = cmd   
                 cmd = ""
             else:
                 cmd += event.unicode
-                
+            
+    if continuous and cached_cmd != "" and result is None:
+        result = execute(cached_cmd)
     input_text = font.render(f">{cmd}", True, (255, 255, 255))
     screen.blit(input_text, (10, screen.get_height() - 28))
     if output_text is None:
