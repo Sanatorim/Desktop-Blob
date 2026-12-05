@@ -68,9 +68,12 @@ def incentives() -> dict:
     for stat in stats.values():
         distances = distance_to(stat.obj_name)
         for key, value in distances.items():
-            urgency = 1/(stat.value)*0.1
-            weight = stat.weight
-            incentives_dict[key] = (round(abs(value*urgency*weight), 3))
+            if stat.value != 0:
+                urgency = 1/(stat.value)*0.1
+                weight = stat.weight
+                incentives_dict[key] = (round(abs(value*urgency*weight), 3))
+            else:
+                incentives_dict[key] = 0
     return incentives_dict
                 
 

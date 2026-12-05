@@ -19,6 +19,7 @@ debug_mode = False
 
 screen = pygame.display.set_mode((WIDTH, HEIGHT))
 pygame.display.set_caption("Blob")
+pygame.display.set_icon(pygame.image.load("Sprites/smiley.png").convert_alpha())
 
 blob = b.Blob((WIDTH // 2) - 16, FLOOR - 32) #to account for size of sprite
 all_sprites = pygame.sprite.Group(blob)

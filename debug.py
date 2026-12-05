@@ -21,7 +21,6 @@ def execute(cmd):
             pygame.quit()
             sys.exit()
             
-            
         elif cmd[0] == "cont" or cmd[0] == "continuous": #checks if it should print the output every tick or just once
             if cmd[1].lower() == "true":
                 continuous = True
