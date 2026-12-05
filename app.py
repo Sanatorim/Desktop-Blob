@@ -15,7 +15,7 @@ FLOOR = HEIGHT // 1.4
 GRAVITY = 1
 TICKSPEED = 60
 font = pygame.font.Font("Pixelbasel.ttf", 24)
-debug_mode = True #hard coded for now, will add a toggle later
+debug_mode = False
 
 screen = pygame.display.set_mode((WIDTH, HEIGHT))
 pygame.display.set_caption("Blob")
@@ -27,10 +27,13 @@ gravity_remainder = 0.0
 
 
 def events(event_list):
-    global running
+    global running, debug_mode 
     for event in event_list:
         if event.type == pygame.QUIT:
             running = False
+        if event.type == pygame.KEYDOWN:
+            if event.key == pygame.K_BACKQUOTE:
+                debug_mode = not debug_mode
         if event.type == pygame.MOUSEBUTTONDOWN:
             if event.button == 1:  
                 if event.pos[1] <= FLOOR:
@@ -41,6 +44,7 @@ while running:
     screen.fill((0,0,0)) 
     blob.rect.x = np.clip(blob.rect.x, 0, WIDTH)
     event_list = pygame.event.get()
+    
     if event_list is None:
         event_list = []
     events(event_list)
@@ -60,6 +64,7 @@ while running:
     all_sprites.update()
     all_sprites.draw(screen)
     pygame.display.flip()
+    
     if not debug_mode:
         clock.tick(TICKSPEED)
     else:

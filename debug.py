@@ -1,24 +1,27 @@
 import pygame
+import sys
 import behaviours
 cmd = ""
 output_text = None
-continuous = False #returns every tick if true, otherwise returns once
+continuous = True #returns every tick if true, otherwise returns once
 tickspeed = 60 #dont set to 0. division errors
 cached_cmd = "" #if its continuous we just cache the last command and repeat it every tick
 def execute(cmd):
     global output_text, tickspeed, continuous
     cmd = cmd.strip()
-    cmd = cmd.split(" ")
-    print(cmd)
-    
+    cmd = cmd.split(" ")    
     #every command
     #i know its a huge if tree. it does what its supposed to. sue me.
     try:
         if cmd[0] == "help": #:)
             return "help urself :)"
+        
+        
         elif cmd[0] == "exit" or cmd[0] == "quit":
             pygame.quit()
             sys.exit()
+            
+            
         elif cmd[0] == "cont" or cmd[0] == "continuous": #checks if it should print the output every tick or just once
             if cmd[1].lower() == "true":
                 continuous = True
@@ -27,17 +30,31 @@ def execute(cmd):
             else:
                 raise ValueError("Invalid, use true or false")
             return f"continuous set to {continuous}"
+        
+        
         elif cmd[0] == "show": #shows the value of something
             if cmd[1] == "stats":
                 for stat in behaviours.stats.values():
                     if stat.name == cmd[2]:
                         return stat.value
-            if cmd[1] == "incentives":
+            elif cmd[1] == "incentives":
                 incentives = behaviours.incentives()
                 if len(incentives) == 0:
                     return "no incentives found"
+                elif len(cmd) == 3:
+                    if cmd[2] == "all":
+                        return incentives
                 else:
                     return max(incentives.values())
+            elif cmd[1] == "gametick":
+                return tickspeed
+            elif cmd[1] == "happiness":
+                return behaviours.happiness()
+            elif cmd[1] == "movechance":
+                return behaviours.move_chance()
+            elif cmd[1] == "state":
+                return behaviours.global_blob.state
+                
         elif cmd[0] == "set": #sets the value of something
             if cmd[1] == "stats": #set a stat
                 for stat in behaviours.stats.values():
@@ -65,10 +82,10 @@ def main(global_font, screen, event_list):
                 cmd = cmd[:-1]
             elif event.key == pygame.K_RETURN:
                 result = execute(cmd)
-                if not cmd.startswith("cont"):  #cant repeat cont continuously
+                if not cmd.startswith("cont"):  #cant repeat cont continuously 
                     cached_cmd = cmd   
                 cmd = ""
-            else:
+            elif event.key != pygame.K_BACKQUOTE: #for toggle
                 cmd += event.unicode
             
     if continuous and cached_cmd != "" and result is None:
