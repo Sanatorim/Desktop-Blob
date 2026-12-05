@@ -1,5 +1,6 @@
 import pygame
 import player as b
+import elements
 
 def update(blob):
     frames = blob.animations[blob.state]
@@ -26,6 +27,13 @@ def load_frames(filename, x, y, frame_width, frame_height, num_frames):
         )
     return frames
 
-def load_animations(blob):
+def load_bar_animations(bar):
+    frames = load_frames("Sprites/bar.png", 0, 0, 16, 8, 7)
+    states = list(elements.states)
+    bar.frames = dict(zip(states, frames))
+
+        
+
+def load_blob_animations(blob):
     blob.animations[b.IDLE] = load_frames("Sprites/blob-idle.png", 0, 0, 16, 16, 2)
     blob.animations[b.MOVING] = load_frames("Sprites/blob-moving.png", 0, 0, 16, 16, 1)

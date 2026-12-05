@@ -12,10 +12,9 @@ class Blob(pygame.sprite.Sprite):
         self.animations = {}
         self.current_frame = 0
         self.animation_speed = 0.01
-        self.move_timer = 0
         self.move_speed = 1
         #spritesheets
-        animations.load_animations(self)
+        animations.load_blob_animations(self)
         #images
         self.image = self.animations[self.state][0]
         self.rect = self.image.get_rect()

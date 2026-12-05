@@ -4,7 +4,7 @@ import behaviours
 cmd = ""
 output_text = None
 continuous = True #returns every tick if true, otherwise returns once
-tickspeed = 60 #dont set to 0. division errors
+tickspeed = 60 
 cached_cmd = "" #if its continuous we just cache the last command and repeat it every tick
 def execute(cmd):
     global output_text, tickspeed, continuous

@@ -7,6 +7,7 @@ import player as b
 import behaviours
 import objects
 import debug
+import elements
 
 pygame.init()
 HEIGHT = 200
@@ -45,7 +46,6 @@ while running:
     screen.fill((0,0,0)) 
     blob.rect.x = np.clip(blob.rect.x, 0, WIDTH)
     event_list = pygame.event.get()
-    
     if event_list is None:
         event_list = []
     events(event_list)
