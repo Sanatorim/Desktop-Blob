@@ -29,7 +29,7 @@ def load_frames(filename, x, y, frame_width, frame_height, num_frames):
 
 def load_bar_animations(bar):
     frames = load_frames("Sprites/bar.png", 0, 0, 16, 8, 7)
-    states = list(elements.states)
+    states = list(bar.states)
     bar.frames = dict(zip(states, frames))
 
         

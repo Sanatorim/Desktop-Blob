@@ -1,4 +1,5 @@
 import pygame
+import behaviours
 import animations
 EMPTY = 0
 FIFTEEN = 1
@@ -8,16 +9,30 @@ SIXTY = 4
 SEVENTYFIVE = 5
 FULL = 6
 class Bar(pygame.sprite.Sprite):
-    def __init__(self, x, y):
+    def __init__(self, x, y, stat: behaviours.Stat = None):
         super().__init__()
         self.name = "bar"
         self.states = [EMPTY, FIFTEEN, THIRTY, HALF, SIXTY, SEVENTYFIVE, FULL]
-        self.state = 0
+        self.current_state = FULL
         self.frames = {}
         self.current_frame = 0
         animations.load_bar_animations(self)
-        self.image = self.frames[self.state]
+        self.image = self.frames[self.current_state]
         self.rect = self.image.get_rect()
+        
+        self.stat = stat
         #position
         self.rect.x = x
         self.rect.y = y
+            
+    def update(self, num=None):
+        if num is None:
+            if self.stat is None:
+                return
+            num = self.stat.value
+
+        index = max(0, min(len(self.states) - 1, round(num)))
+        self.current_state = self.states[index]
+        self.image = self.frames[self.current_state]
+
+

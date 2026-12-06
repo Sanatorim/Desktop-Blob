@@ -8,6 +8,7 @@ import behaviours
 import objects
 import debug
 import elements
+import gui
 
 pygame.init()
 HEIGHT = 200
@@ -61,6 +62,7 @@ while running:
             food.rect.bottom = min(food.rect.bottom + gravity_step, FLOOR-3)
             
     behaviours.main(blob, all_sprites, TICKSPEED)
+    gui.main(blob, all_sprites)
     
     all_sprites.update()
     all_sprites.draw(screen)
