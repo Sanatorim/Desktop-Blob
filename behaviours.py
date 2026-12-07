@@ -1,8 +1,5 @@
-from turtle import position
-
 import pygame
 import random as rand
-import numpy as np
 
 import player as b
 import animations
@@ -82,7 +79,7 @@ def happiness() -> float:
     if total_weight == 0:
         return 0.0
     total = sum(s.value * s.weight for s in stats.values())
-    return np.clip(total / total_weight, 0.0, 1.0)
+    return max(0.0, min(total / total_weight, 1.0))
 
 def move_chance():
     if incentives() is not None:
@@ -98,8 +95,8 @@ def main(blob: b.Blob, sprites, tickspeed):
     global_blob = blob
     global_sprites = sprites
     global_tickspeed = tickspeed
-    global_blob.animation_speed = np.clip((happiness()**(1-happiness()))/50, 0.001, 0.1)
-    global_blob.move_speed = np.clip((happiness()*stats.get("hunger").value), 0.1, 1)
+    global_blob.animation_speed = max(0.001, min((happiness()**(1-happiness()))/50, 0.1))
+    global_blob.move_speed = max(0.1, min(happiness()*stats.get("hunger").value, 1))
     new_sprites = global_sprites
     
     for stat in stats.values(): #tick up all the stats each gametick

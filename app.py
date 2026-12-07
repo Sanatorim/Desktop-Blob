@@ -1,6 +1,5 @@
 import pygame
 import sys
-import numpy as np
 
 import animations
 import player as b
@@ -10,7 +9,8 @@ import debug
 import elements
 import gui
 
-pygame.init()
+pygame.display.init()
+pygame.font.init()
 HEIGHT = 200
 WIDTH = 300
 FLOOR = HEIGHT // 1.4
@@ -39,13 +39,13 @@ def events(event_list):
                 debug_mode = not debug_mode
         if event.type == pygame.MOUSEBUTTONDOWN:
             if event.button == 1:  
-                if event.pos[1] <= FLOOR:
+                if (event.pos[1] <= FLOOR) and event.pos[0] in range(5, WIDTH-5):
                     all_sprites.add(objects.create_food(*event.pos))
             
 running = True
 while running:
     screen.fill((0,0,0)) 
-    blob.rect.x = np.clip(blob.rect.x, 0, WIDTH)
+    blob.rect.x = max(0, min(blob.rect.x, WIDTH))
     event_list = pygame.event.get()
     if event_list is None:
         event_list = []
@@ -58,7 +58,7 @@ while running:
     gravity_step = int(gravity_remainder)
     gravity_remainder -= gravity_step
     for food in all_sprites:
-        if isinstance(food, objects.Obj):
+        if isinstance(food, objects.Food):
             food.rect.bottom = min(food.rect.bottom + gravity_step, FLOOR-3)
             
     behaviours.main(blob, all_sprites, TICKSPEED)

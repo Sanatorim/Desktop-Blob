@@ -8,6 +8,7 @@ HALF = 3
 SIXTY = 4
 SEVENTYFIVE = 5
 FULL = 6
+
 class Bar(pygame.sprite.Sprite):
     def __init__(self, x, y, stat: behaviours.Stat = None):
         super().__init__()
