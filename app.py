@@ -18,6 +18,7 @@ FLOOR = HEIGHT // 1.4
 GRAVITY = 1
 TICKSPEED = 60
 font = pygame.font.Font("Pixelbasel.ttf", 24)
+gui_font = gui.font
 debug_mode = False
 
 screen = pygame.display.set_mode((WIDTH, HEIGHT))
@@ -39,13 +40,14 @@ def events(event_list):
         if event.type == pygame.KEYDOWN:
             if event.key == pygame.K_BACKQUOTE:
                 debug_mode = not debug_mode
-            if event.key == pygame.K_s:
-                print("stats page open")
-                if gui.current_page is not gui.pages[1]:
-                    gui.current_page = gui.pages[1]
-                else:
-                    gui.collect_garbage()
-                    gui.current_page = gui.pages[0]
+            if not debug_mode: #fix later, this is a band-aid
+                if event.key == pygame.K_s:
+                    if gui.current_page is not gui.pages[1]:
+                        gui.current_page = gui.pages[1]
+                        gui.stats_page()
+                    else:
+                        gui.collect_garbage()
+                        gui.current_page = gui.pages[0]
         if event.type == pygame.MOUSEBUTTONDOWN:
             if event.button == 1:  
                 if (event.pos[1] <= FLOOR) and event.pos[0] in range(5, WIDTH-5):
@@ -71,16 +73,13 @@ while running:
             food.rect.bottom = min(food.rect.bottom + gravity_step, FLOOR-3)
             
     behaviours.main(blob, all_sprites, TICKSPEED)
-    gui.main(blob, all_sprites)
+    gui.main(blob, all_sprites, screen)
     
     all_sprites.update()
     all_sprites.draw(screen)
 
-    page_overlay = gui.page_data()
-    if page_overlay is not None:
-        screen.blit(page_overlay)
+    gui.render_gui()
 
-    gui_sprites.draw(screen)
     pygame.display.flip()
     
     if not debug_mode:

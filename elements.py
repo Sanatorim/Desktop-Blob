@@ -25,7 +25,7 @@ class Bar(pygame.sprite.Sprite):
         #position
         self.rect.x = x
         self.rect.y = y
-            
+
     def update(self, num=None):
         if num is None:
             if self.stat is None:
@@ -37,4 +37,12 @@ class Bar(pygame.sprite.Sprite):
         self.current_state = self.states[index]
         self.image = self.frames[self.current_state]
 
+class Text:
+    def __init__(self, text, font, x=0, y=0, antialias=False, color=(255, 255, 255)):
+        self.text = text
+        self.x = x
+        self.y = y
+        self.image = font.render(text, antialias, color)
 
+    def render_self(self, screen):
+        screen.blit(self.image, (self.x, self.y))

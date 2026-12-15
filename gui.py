@@ -3,30 +3,43 @@ import elements
 import objects
 import behaviours
 
+pygame.font.init()
 global_blob = None
 global_sprites = None
+global_screen = None
 gui_sprites = pygame.sprite.Group()
+gui_texts = []
 happiness_bar = None
 happiness_icon = None
+font = pygame.font.Font("Pixelbasel.ttf", 24)
 HEIGHT = 200
 WIDTH = 300 #maybe update later to import this from app.py
+PADDING_X = 10
+PADDING_ROW = 20
+cached_y = 0
 
 pages = [None, "Stats"]
 current_page = pages[0]
 
 def collect_garbage():
-    for sprite in gui_sprites:
-        gui_sprites.remove(sprite)
+    gui_sprites.empty()
+    gui_texts.clear()
 
 def stats_page():
     global global_sprites
     collect_garbage()
+    y = 10 #padding
     page_overlay = pygame.Surface((WIDTH, HEIGHT))
     page_overlay.fill((0,0,0))
-    page_bar = elements.Bar(0, 0)
-    happiness = max(0, min(100, behaviours.happiness()))
-    page_bar.update(happiness)
-    gui_sprites.add(page_bar)
+    for stat in behaviours.stats.values():
+        new_bar = elements.Bar(PADDING_X, y)
+        new_bar.stat = stat
+        new_bar.update()
+        gui_sprites.add(new_bar)
+
+        label = elements.Text(stat.name, font, new_bar.rect.right + PADDING_X, y)
+        gui_texts.append(label)        
+        y += PADDING_ROW
     return page_overlay
 
 def draw_happiness_bar():
@@ -58,16 +71,27 @@ def draw_happiness_bar():
 def page_data():
     global current_page, pages
     if current_page is pages[0]:
-        print("None")
         return None
     elif current_page is pages[1]:
         return stats_page()
-    
 
-def main(blob, sprite_sheet):
-    global global_blob, global_sprites
+def render_gui():
+    global global_screen, gui_texts
+    screen = global_screen
+
+    page_overlay = page_data()
+    if page_overlay is not None:
+        screen.blit(page_overlay)
+    for text in gui_texts:
+        text.render_self(screen)
+    gui_sprites.draw(screen)
+
+
+def main(blob, sprite_sheet, screen):
+    global global_blob, global_sprites, global_screen
     global_blob = blob
     global_sprites = sprite_sheet
+    global_screen = screen
     
     for i in global_sprites:
         if isinstance(i, elements.Bar):

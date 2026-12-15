@@ -39,7 +39,7 @@ global_tickspeed = 60
 TICK = 1/global_tickspeed
 cache = []
 stats = {
-    "hunger": Stat("hunger", "food", 0.5, ((TICK/60)/20), 0.5)
+    "hunger": Stat("hunger", "food", 0.5, ((TICK/60)/20), 0.5),
 }
 
 def distance_to(target: str = None, closest = False): #returns a list of sprites matching target and their rect distance
