@@ -14,10 +14,13 @@ pages = [None, "Stats"]
 current_page = pages[0]
 
 def stats_page():
+    global global_sprites
     page_overlay = pygame.Surface((WIDTH, HEIGHT))
     page_overlay.fill((0,0,0))
     page_bar = elements.Bar(0, 0)
-
+    happiness = max(0, min(100, behaviours.happiness()))
+    page_bar.update(happiness)
+    global_sprites.add(page_bar)
     return page_overlay
 
 def draw_happiness_bar():
