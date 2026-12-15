@@ -43,7 +43,8 @@ def events(event_list):
 running = True
 while running:
     screen.fill((0,0,0)) 
-    blob.rect.x = np.clip(blob.rect.x, 0, WIDTH)
+    blob.pos_x = float(np.clip(blob.pos_x, 0, WIDTH - blob.rect.width))
+    blob.rect.x = round(blob.pos_x)    
     event_list = pygame.event.get()
     
     if event_list is None:

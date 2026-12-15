@@ -22,6 +22,7 @@ class Blob(pygame.sprite.Sprite):
         #position
         self.rect.x = x
         self.rect.y = y
+        self.pos_x = float(x)
         
     def update(self):
         animations.update(self)
@@ -32,10 +33,11 @@ class Blob(pygame.sprite.Sprite):
     def move(self, target_x, TOLERANCE = 10):
         self.state = MOVING
         if self.rect.centerx < target_x - TOLERANCE:
-            self.rect.x += self.move_speed
+            self.pos_x += self.move_speed
             self.facing_right = True
         elif self.rect.centerx > target_x + TOLERANCE:
-            self.rect.x -= self.move_speed
+            self.pos_x -= self.move_speed
             self.facing_right = False
         else:
             self.idle()
+        self.rect.x = round(self.pos_x)
