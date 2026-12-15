@@ -53,6 +53,8 @@ def execute(cmd):
                 return behaviours.move_chance()
             elif cmd[1] == "state":
                 return behaviours.global_blob.state
+            elif cmd[1] == "movespeed":
+                return behaviours.global_blob.move_speed
                 
         elif cmd[0] == "set": #sets the value of something
             if cmd[1] == "stats": #set a stat
