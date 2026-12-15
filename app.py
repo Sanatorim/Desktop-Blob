@@ -26,6 +26,7 @@ pygame.display.set_icon(pygame.image.load("Sprites/smiley.png").convert_alpha())
 
 blob = b.Blob((WIDTH // 2) - 16, FLOOR - 32) #to account for size of sprite
 all_sprites = pygame.sprite.Group(blob)
+gui_sprites = gui.gui_sprites
 clock = pygame.time.Clock()
 gravity_remainder = 0.0
 
@@ -68,6 +69,7 @@ while running:
     
     all_sprites.update()
     all_sprites.draw(screen)
+    gui_sprites.draw(screen)
     pygame.display.flip()
     
     if not debug_mode:
