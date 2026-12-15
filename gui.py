@@ -7,6 +7,19 @@ global_blob = None
 global_sprites = None
 happiness_bar = None
 happiness_icon = None
+HEIGHT = 200
+WIDTH = 300 #maybe update later to import this from app.py
+
+pages = [None, "Stats"]
+current_page = pages[0]
+
+def stats_page():
+    page_overlay = pygame.Surface((WIDTH, HEIGHT))
+    page_overlay.fill((0,0,0))
+    page_bar = elements.Bar(0, 0)
+
+    return page_overlay
+
 def draw_happiness_bar():
     global global_blob, global_sprites, happiness_bar, happiness_icon
     mouse_pos = pygame.mouse.get_pos()
@@ -29,6 +42,15 @@ def draw_happiness_bar():
     visible = global_blob.rect.collidepoint(pygame.mouse.get_pos())
     happiness_bar.image.set_alpha(255 if visible else 0)
     happiness_icon.image.set_alpha(255 if visible else 0)
+
+def page_data():
+    global current_page, pages
+    if current_page is pages[0]:
+        print("None")
+        return None
+    elif current_page is pages[1]:
+        return stats_page()
+    
 
 def main(blob, sprite_sheet):
     global global_blob, global_sprites

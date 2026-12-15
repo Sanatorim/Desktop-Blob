@@ -38,11 +38,16 @@ def events(event_list):
         if event.type == pygame.KEYDOWN:
             if event.key == pygame.K_BACKQUOTE:
                 debug_mode = not debug_mode
+            if event.key == pygame.K_s:
+                print("stats page open")
+                if gui.current_page is not gui.pages[1]:
+                    gui.current_page = gui.pages[1]
+                else:
+                    gui.current_page = gui.pages[0]
         if event.type == pygame.MOUSEBUTTONDOWN:
             if event.button == 1:  
                 if (event.pos[1] <= FLOOR) and event.pos[0] in range(5, WIDTH-5):
                     all_sprites.add(objects.create_food(*event.pos))
-            
 running = True
 while running:
     screen.fill((0,0,0)) 
@@ -68,6 +73,11 @@ while running:
     
     all_sprites.update()
     all_sprites.draw(screen)
+
+    page_overlay = gui.page_data()
+    if page_overlay is not None:
+        screen.blit(page_overlay)
+
     pygame.display.flip()
     
     if not debug_mode:
