@@ -26,6 +26,7 @@ pygame.display.set_icon(pygame.image.load("Sprites/smiley.png").convert_alpha())
 
 blob = b.Blob((WIDTH // 2) - 16, FLOOR - 32) #to account for size of sprite
 all_sprites = pygame.sprite.Group(blob)
+gui_sprites = gui.gui_sprites
 clock = pygame.time.Clock()
 gravity_remainder = 0.0
 
@@ -43,6 +44,7 @@ def events(event_list):
                 if gui.current_page is not gui.pages[1]:
                     gui.current_page = gui.pages[1]
                 else:
+                    gui.collect_garbage()
                     gui.current_page = gui.pages[0]
         if event.type == pygame.MOUSEBUTTONDOWN:
             if event.button == 1:  
@@ -78,6 +80,7 @@ while running:
     if page_overlay is not None:
         screen.blit(page_overlay)
 
+    gui_sprites.draw(screen)
     pygame.display.flip()
     
     if not debug_mode:

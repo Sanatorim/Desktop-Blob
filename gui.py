@@ -5,6 +5,7 @@ import behaviours
 
 global_blob = None
 global_sprites = None
+gui_sprites = pygame.sprite.Group()
 happiness_bar = None
 happiness_icon = None
 HEIGHT = 200
@@ -30,12 +31,12 @@ def draw_happiness_bar():
     blob_y = global_blob.rect.y
     if happiness_bar is None:
         happiness_bar = elements.Bar(blob_x, blob_y-20)
-        global_sprites.add(happiness_bar)
+        gui_sprites.add(happiness_bar)
     if happiness_icon is None:
         happiness_icon = objects.Obj(str(id(happiness_icon)), "Sprites/smiley.png")
         happiness_icon.image = pygame.transform.scale_by(happiness_icon.image, 2)
         happiness_icon.rect = happiness_icon.image.get_rect()
-        global_sprites.add(happiness_icon)
+        gui_sprites.add(happiness_icon)
     happiness_bar.rect.x = blob_x
     happiness_bar.rect.y = blob_y - 15
     happiness_icon.rect.x = happiness_bar.rect.x - 20
