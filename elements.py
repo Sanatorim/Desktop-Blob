@@ -32,7 +32,8 @@ class Bar(pygame.sprite.Sprite):
                 return
             num = self.stat.value
 
-        index = max(0, min(len(self.states) - 1, round(num)))
+        num = max(0.0, min(1.0, num))
+        index = round(num * (len(self.states) - 1))
         self.current_state = self.states[index]
         self.image = self.frames[self.current_state]
 

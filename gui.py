@@ -24,7 +24,8 @@ def draw_happiness_bar():
     happiness_bar.rect.y = blob_y - 15
     happiness_icon.rect.x = happiness_bar.rect.x - 20
     happiness_icon.rect.y = happiness_bar.rect.y 
-    happiness_bar.update(behaviours.happiness())
+    happiness = max(0, min(100, behaviours.happiness()))
+    happiness_bar.update(happiness)
     visible = global_blob.rect.collidepoint(pygame.mouse.get_pos())
     happiness_bar.image.set_alpha(255 if visible else 0)
     happiness_icon.image.set_alpha(255 if visible else 0)
