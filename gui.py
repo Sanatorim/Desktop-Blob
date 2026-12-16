@@ -81,7 +81,7 @@ def render_gui():
 
     page_overlay = page_data()
     if page_overlay is not None:
-        screen.blit(page_overlay)
+        screen.blit(page_overlay, (0, 0))
     for text in gui_texts:
         text.render_self(screen)
     gui_sprites.draw(screen)

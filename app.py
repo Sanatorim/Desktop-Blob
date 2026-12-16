@@ -39,7 +39,7 @@ def events(event_list):
             running = False
         if event.type == pygame.KEYDOWN:
             if event.key == pygame.K_BACKQUOTE:
-                debug_mode = not debug_mode
+                debug_mode = not debug_modes
             if not debug_mode: #fix later, this is a band-aid
                 if event.key == pygame.K_s:
                     if gui.current_page is not gui.pages[1]:
